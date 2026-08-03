@@ -34,3 +34,20 @@ export default function createAsset(req, res) {
         res.status(400).json({message: error.message});
     }
 }
+
+//function to update an asset
+export default function updateAsset(req, res) {
+    try {
+        const asset = await Asset.findByIdAndUpdate(req.params.id, req.body, 
+            {
+            new: true, //tells mongoose to return the modified document after update.
+            runValidators: true, //enforce schema validation on update. 
+        });
+
+        if(!asset) {
+            return res.status(404).json({message: 'Asset not found'})
+        }
+    } catch (error) {
+        res.status(400).json({message: error.message})
+    }
+}
