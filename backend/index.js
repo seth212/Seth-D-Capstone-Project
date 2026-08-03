@@ -2,9 +2,12 @@ import express from 'express';
 import connectDB from './db.js';
 import 'dotenv/config.js'
 import assetRoutes from './routes/assetRoutes.js'
+import morgan from 'morgan';
 
 const app = express();
 const port = 3000;
+
+app.use(morgan('dev')) //logging middleware
 
 app.get('/', (req, res) => {
     res.send({mesage: 'Fleet is up and running'})
