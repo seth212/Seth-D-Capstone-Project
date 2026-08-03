@@ -14,7 +14,7 @@ const assetSchema = new mongoose.Schema(
             unique: true,
             trim: true,
         }, 
-        deviceType: {
+        type: {
             type: String, 
             required: true,
             enum: ['Laptop', 'Desktop', 'Phone', 'Tablet', 'Monitor', 'Other'], 
