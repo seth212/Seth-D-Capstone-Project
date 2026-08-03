@@ -12,6 +12,12 @@ export async function getAssets(req, res) {
 
 export default function getAssetById(req, res) {
     try {
-        const assets = await Asset.findById(req.params.id); 
+        const assets = await Asset.findById(req.params.id);
+
+        if(!asset) {
+            return res.status(404).json({message: 'Asset not found'});
+        }
+    } catch(error) {
+        res.status(400).json({message: error.message});
     }
 }
