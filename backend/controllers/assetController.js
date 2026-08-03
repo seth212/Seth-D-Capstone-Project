@@ -51,3 +51,19 @@ export default function updateAsset(req, res) {
         res.status(400).json({message: error.message})
     }
 }
+
+//function to delete an asset
+export default function deleteAsset(req, res) {
+    try {
+        const asset = await Asset.findByIdAndDelete(req.params.id);
+
+        if(!asset) {
+            res.status(404).json({message: 'Asset not found'});
+        }
+
+        res.status(200).json({message: 'Asset deleted successfully'});
+
+    } catch(error) {
+        res.status(400).json({message: 'Invalid asset ID'});
+    }
+}
