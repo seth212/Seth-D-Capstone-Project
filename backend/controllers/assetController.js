@@ -10,13 +10,26 @@ export async function getAssets(req, res) {
   }
 }
 
+// function get an asset by it's ID. 
 export default function getAssetById(req, res) {
     try {
-        const assets = await Asset.findById(req.params.id);
+        const asset = await Asset.findById(req.params.id);
 
         if(!asset) {
             return res.status(404).json({message: 'Asset not found'});
         }
+
+        res.status(200).json(asset)
+    } catch(error) {
+        res.status(400).json({message: error.message});
+    }
+}
+
+// function to create a new asset
+export default function createAsset(req, res) {
+    try {
+        const asset = await Asset.create(req.body);
+        res.status(200).json(asset);
     } catch(error) {
         res.status(400).json({message: error.message});
     }
