@@ -33,6 +33,7 @@ export async function createAsset(req, res) {
     try {
         const asset = await Asset.create(req.body);
         res.status(200).json(asset);
+        
     } catch(error) {
         res.status(400).json({message: error.message});
     }
