@@ -4,13 +4,15 @@ const assetSchema = new mongoose.Schema(
     {
         deviceName: {
             type: String,
-            required: true
+            required: true,
+            trim: true,
         }, 
         serialNumber: {
             type: String, 
             required: true,
             uppercase: true,
             unique: true,
+            trim: true,
         }, 
         deviceType: {
             type: String, 
@@ -20,11 +22,31 @@ const assetSchema = new mongoose.Schema(
         manufacturer: {
             type: String,
             required: true,
+            trim: true,
         }, 
         status: {
             type: String,
             enum: ['Available', 'Assigned', 'Repair', 'Retired'],
             default: 'Available',
         },
+        assignedTo: {
+            type: String,
+            default: '',
+            trim: true,
+        },
+        purchaseDate: {
+            type: Date,
+        },
+        warrantyExpiration: {
+            type: Date,
+        },
+        notes: {
+            type: String,
+            default: '',
+            trim: true,
+        },
+    }, {
+        timestamps: true,
+    });
 
-})
+    export default mongoose.model('Asset', assetSchema);
