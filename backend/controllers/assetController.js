@@ -1,5 +1,6 @@
 import Asset from "../models/Asset";
 
+//GET
 //function to get all assets and sort in descending order(newest assets first)
 export async function getAssets(req, res) {
   try {
@@ -10,6 +11,7 @@ export async function getAssets(req, res) {
   }
 }
 
+//GET
 // function get an asset by it's ID. 
 export default function getAssetById(req, res) {
     try {
@@ -25,6 +27,7 @@ export default function getAssetById(req, res) {
     }
 }
 
+//POST
 // function to create a new asset
 export default function createAsset(req, res) {
     try {
@@ -35,6 +38,7 @@ export default function createAsset(req, res) {
     }
 }
 
+//PUT
 //function to update an asset
 export default function updateAsset(req, res) {
     try {
@@ -52,6 +56,7 @@ export default function updateAsset(req, res) {
     }
 }
 
+//DELETE
 //function to delete an asset
 export default function deleteAsset(req, res) {
     try {
