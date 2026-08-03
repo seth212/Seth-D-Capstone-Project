@@ -5,7 +5,8 @@ import 'dotenv/config.js'
 const app = express();
 const port = 3000;
 
+//starting my server
 app.listen(port, () => {
     console.log('Listening on port', port)
-    connectDB();
+    connectDB(); //calling database connection function
 })

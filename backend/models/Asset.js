@@ -49,4 +49,4 @@ const assetSchema = new mongoose.Schema(
         timestamps: true,
     });
 
-    export default mongoose.model('Asset', assetSchema);
+    export default mongoose.model('Asset', assetSchema); //exporting schema so we can use it in controller. 
