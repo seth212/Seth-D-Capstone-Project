@@ -45,13 +45,14 @@ export async function updateAsset(req, res) {
     try {
         const asset = await Asset.findByIdAndUpdate(req.params.id, req.body, 
             {
-            new: true, //tells mongoose to return the modified document after update.
+            returnDocument: "after", //tells mongoose to return the modified document after update.
             runValidators: true, //enforce schema validation on update. 
         });
 
         if(!asset) {
             return res.status(404).json({message: 'Asset not found'})
         }
+        res.status(200).json(asset)
     } catch (error) {
         res.status(400).json({message: error.message})
     }
