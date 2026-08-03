@@ -10,6 +10,7 @@ import {
 
 const router = express.Router();
 
+//routes and the corresponding functions.
 router.get('/', getAssets);
 router.get('/:id', getAssetById);
 router.post('/', createAsset);
