@@ -29,8 +29,12 @@ export default function Assets() {
   async function handleDelete(id) {
     setError('')
     try {
-       await deleteAsset(id);
-      await loadAssets();
+      const isconfirmed = window.confirm('Are you sure you want to delete this item?');
+
+      if(isconfirmed){
+        await deleteAsset(id);
+        await loadAssets();
+      }
     } catch(error) {
       setError(error.message);
     }
