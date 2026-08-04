@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAssets } from "../services/api";
+import { deleteAsset, getAssets } from "../services/api";
 import Assetcard from "../components/AssetCard";
 
 export default function Assets() {
@@ -26,6 +26,16 @@ export default function Assets() {
     loadAssets();
   }, []);
 
+  async function handleDelete(id) {
+    setError('')
+    try {
+       await deleteAsset(id);
+      await loadAssets();
+    } catch(error) {
+      setError(error.message);
+    }
+  }
+
   return (
     <>
       <h1>Assets</h1>
@@ -33,7 +43,7 @@ export default function Assets() {
       {error && <p>{error}</p>}
       <div className="asset-list">
         {assets.map((asset) => (
-          <Assetcard key={asset._id} asset={asset} />
+          <Assetcard key={asset._id} asset={asset} onDelete={handleDelete} />
         ))}
       </div>
     </>

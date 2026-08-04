@@ -1,5 +1,5 @@
 
-export default function Assetcard({asset}) {
+export default function Assetcard({asset, onDelete}) {
   return (
     <>
       <div className="asset-card"></div>
@@ -10,6 +10,7 @@ export default function Assetcard({asset}) {
       <h2>Assigned To: {asset.assignedTo || 'Not assigned'}</h2>
       <h2>Purchase Date: {asset.purchaseDate || 'Not provided'}</h2>
       <h2>Warranty Expiration: {asset.warrantyExpiration || 'Not provided'}</h2>
+      <button onClick={() => onDelete(asset._id)}>Delete</button>
     </>
   );
 }
