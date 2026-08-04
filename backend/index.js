@@ -3,10 +3,12 @@ import connectDB from './db.js';
 import 'dotenv/config.js'
 import assetRoutes from './routes/assetRoutes.js'
 import morgan from 'morgan';
+import cors from 'cors'
 
 const app = express();
 const port = 3000;
 
+app.use(cors);
 app.use(express.json())
 app.use(morgan('dev')) //logging middleware
 
