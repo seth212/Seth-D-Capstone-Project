@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAssets } from "../services/api";
+import Assetcard from "../components/AssetCard";
 
 export default function Assets() {
   const [assets, setAssets] = useState([]);
@@ -25,15 +26,16 @@ export default function Assets() {
     loadAssets();
   }, []);
 
-  return <>
-  <h1>Assets</h1>
-  {loading && <p>Loading...</p>}
-  {error && <p>{error}</p>}
-  {assets.map((asset) => (
-    <div key={asset._id}>
-      <h3>{asset.deviceName}</h3>
-      <p>{asset.manufacturer}</p>
-    </div>
-  ))}
-  </>;
+  return (
+    <>
+      <h1>Assets</h1>
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+      <div className="asset-list">
+        {assets.map((asset) => (
+          <Assetcard key={asset._id} asset={asset} />
+        ))}
+      </div>
+    </>
+  );
 }
