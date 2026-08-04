@@ -12,7 +12,6 @@ export default function Assets() {
       setLoading(true);
       const data = await getAssets();
       setAssets(data);
-      console.log(assets)
     } catch (error) {
       setError(error.message);
     } finally {
