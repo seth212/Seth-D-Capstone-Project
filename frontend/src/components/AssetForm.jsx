@@ -12,7 +12,7 @@ const emptyForm = {
   notes: "",
 };
 
-export default function AssetForm({asset}) {
+export default function AssetForm({asset, onSubmit}) {
 
   const [formData, setFormData] = useState(asset ?? emptyForm)
 

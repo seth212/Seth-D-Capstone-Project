@@ -9,7 +9,7 @@ export default function AddAsset() {
 
   const navigate = useNavigate();
 
-  async function handleCreate(form) {
+  async function handleCreate(formData) {
     setError('');
     setSaving('true');
 
@@ -27,6 +27,8 @@ export default function AddAsset() {
     <>
       <h1>Add Asset</h1>
       <AssetForm onSubmit={handleCreate}/>
+      {error && <p>{error}</p>}
+      {saving && <p>Saving asset...</p>}
 
     </>
   );
