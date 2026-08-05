@@ -13,7 +13,7 @@ app.use(express.json())
 app.use(morgan('dev')) //logging middleware
 
 app.get('/', (req, res) => {
-    res.send({mesage: 'Fleet is up and running'})
+    res.send({message: 'Fleet is up and running'})
 })
 
 app.use('/api/assets', assetRoutes);
