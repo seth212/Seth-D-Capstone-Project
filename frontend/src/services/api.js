@@ -36,3 +36,30 @@ export async function createAsset(assetData) {
     }
     return await response.json();
 }
+
+export async function getAssetById(id) {
+  const response = await fetch(`${BASE_URL}/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch asset");
+  }
+
+  return await response.json();
+}
+
+export async function updateAsset(id, formData) {
+  const response = await fetch(`${BASE_URL}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(formData),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to update asset");
+  }
+
+  return await response.json();
+}
