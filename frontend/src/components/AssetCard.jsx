@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 
 export default function Assetcard({asset, onDelete}) {
   return (
@@ -11,6 +12,8 @@ export default function Assetcard({asset, onDelete}) {
       <h2>Purchase Date: {asset.purchaseDate || 'Not provided'}</h2>
       <h2>Warranty Expiration: {asset.warrantyExpiration || 'Not provided'}</h2>
       <button onClick={() => onDelete(asset._id)}>Delete</button>
+      <Link to={`/assets/edit/${asset._id}`}>
+      <button>Edit</button></Link>
     </>
   );
 }
