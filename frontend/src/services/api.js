@@ -21,3 +21,18 @@ export async function deleteAsset(id) {
     }
     return await response.json();
 }
+
+export async function createAsset(assetData) {
+    const response = await fetch(BASE_URL, {
+        method: 'POST',
+        headers:{
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(assetData),
+    });
+
+    if(!response.ok) {
+        throw new Error('Failed to create asset')
+    }
+    return await response.json();
+}
