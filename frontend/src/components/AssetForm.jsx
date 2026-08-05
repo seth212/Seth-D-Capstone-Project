@@ -131,6 +131,8 @@ export default function AssetForm({asset}) {
             onChange={handleChange}
           />
         </label>
+
+        <button type="submit">Save Asset</button>
       </form>
     </>
   );
