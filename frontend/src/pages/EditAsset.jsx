@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { getAssetById } from "../services/api";
-import { useParams } from "react-router";
+import { getAssetById, updateAsset } from "../services/api";
+import { useParams, useNavigate } from "react-router";
 import AssetForm from "../components/AssetForm";
 
 export default function EditAsset() {
@@ -8,6 +8,8 @@ const [asset, setAsset] = useState(null);
 const [loading, setLoading] = useState(true);
 const [error, setError] = useState("");
 const {id} = useParams();
+
+const navigate = useNavigate()
 
 async function loadAsset() {
     try{
@@ -24,7 +26,17 @@ async function loadAsset() {
 
 useEffect(() => {
     loadAsset();
-},[]) 
+},[]); 
+
+async function handleUpdate(formData) {
+    setError('')
+    try{
+        await updateAsset(id, formData);
+        navigate('/assets')
+    } catch(error) {
+        setError(error.message)
+    }
+}
 
 if (loading) {
   return <p>Loading...</p>;
