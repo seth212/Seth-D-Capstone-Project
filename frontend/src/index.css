@@ -35,3 +35,34 @@
   transform: translate(-4px);
   box-shadow:0 10px 25px rgb(57, 55, 55)
 }
+
+.status-available{
+    background: rgb(178, 224, 178);
+    color:green;
+}
+
+.status-assigned{
+    background:rgb(150, 150, 247);
+    color: blue;
+}
+
+.status-repair{
+    background:rgb(211, 211, 171);
+    color: brown;
+}
+
+.status-retired{
+    background: rgb(164, 162, 162);
+    color: rgb(71, 70, 70);
+}
+
+.status-available,
+.status-assigned,
+.status-repair,
+.status-retired{
+    padding:10px 16px;
+    border-radius:20px;
+    font-size:20px;
+    font-weight:700;
+    display:inline-block;
+}
