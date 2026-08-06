@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { deleteAsset, getAssets } from "../services/api";
-import Assetcard from "../components/AssetCard";
+import AssetCard from "../components/AssetCard";
 
 export default function Assets() {
   const [assets, setAssets] = useState([]);
@@ -14,7 +14,7 @@ export default function Assets() {
     try {
       const data = await getAssets();
       setAssets(data);
-      console.log(data);
+      
     } catch (error) {
       setError(error.message);
     } finally {
@@ -47,7 +47,7 @@ export default function Assets() {
       {error && <p>{error}</p>}
       <div className="asset-list">
         {assets.map((asset) => (
-          <Assetcard key={asset._id} asset={asset} onDelete={handleDelete} />
+          <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
         ))}
       </div>
     </>
