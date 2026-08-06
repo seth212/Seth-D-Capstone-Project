@@ -42,14 +42,15 @@ export default function Assets() {
 
   return (
     <>
-      <h1>Assets</h1>
-      {loading && <p>Loading...</p>}
-      {error && <p className="error-message">{error}</p>}
-      <div className="asset-list">
-        {assets.map((asset) => (
-          <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
-        ))}
-      </div>
+      <main className="assets-page">
+        <h1>Assets</h1>
+        {loading && <p>Loading...</p>}
+        {error && <p className="error-message">{error}</p>}
+        
+          {assets.map((asset) => (
+            <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
+          ))}
+      </main>
     </>
   );
 }

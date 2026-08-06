@@ -31,9 +31,47 @@
   background: red;
 }
 
+.save-asset-button{
+  background: green;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+}
+
 .asset-card:hover {
   transform: translate(-4px);
   box-shadow: 0 10px 25px rgb(57, 55, 55);
+}
+
+.assets-page{
+  width: 50%;
+  margin: 0 auto;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgb(167, 166, 166);
+}
+
+.asset-card{
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 18px rgb(213, 212, 212);
+}
+
+.asset-form-page{
+  width: 50%;
+  margin: 0 auto;
+  box-shadow: 0 8px 18px rgb(213, 212, 212);
+  padding: 30px;
+}
+
+.asset-form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
 }
 
 .status-available {
@@ -125,3 +163,51 @@
   background-color: rgb(248, 178, 178);
   border-radius: 10px;
 }
+
+
+.dashboard-page {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 2rem;
+  height: 80vh;
+  box-shadow: 0 10px 25px rgb(167, 166, 166);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: black;
+    padding: 1rem 2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-link{
+    color: rgb(244, 244, 244);
+    text-decoration:none;
+    padding:.5rem 1rem;
+    border-radius:8px;
+}
+
+.active{
+  background: rgb(95, 95, 230) ;
+  color: white;
+}
+
+.nav-link:hover{
+    background: rgb(35, 35, 69);
+    color:white
+}
+
+.nav-logo{
+    color:white;
+    text-decoration:none; 
+    font-size:2rem;
+    font-weight:bold;
+}
+

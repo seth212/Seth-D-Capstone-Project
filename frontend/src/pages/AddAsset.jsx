@@ -25,7 +25,7 @@ export default function AddAsset() {
 
   return (
     <>
-      <h1>Add Asset</h1>
+      
       <AssetForm onSubmit={handleCreate}/>
       {error && <p>{error}</p>}
       {saving && <p>Saving asset...</p>}
