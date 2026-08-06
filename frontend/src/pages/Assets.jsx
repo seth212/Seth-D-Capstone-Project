@@ -44,7 +44,7 @@ export default function Assets() {
     <>
       <h1>Assets</h1>
       {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
       <div className="asset-list">
         {assets.map((asset) => (
           <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
