@@ -32,7 +32,6 @@ export default function AssetForm({asset, onSubmit}) {
   return (
     <>
       <div className="asset-form-page">
-        <h1>Asset Form</h1>
         <form className="asset-form" onSubmit={handleSubmit}>
           <label>
             Device Name

@@ -1,3 +1,15 @@
+
+body {
+  margin: 0;
+}
+
+.page-container {
+  width: 50%;
+  margin: 0 auto;
+}
+
+
+
 .asset-actions {
   display: flex;
   gap: 10px;
@@ -5,7 +17,7 @@
 
 .edit-button {
   color: white;
-  background: rgb(63, 63, 248);
+  background: rgb(92, 92, 249);
   border-radius: 8px;
   font-weight: 600;
   padding: 10px 16px;
@@ -14,7 +26,7 @@
 }
 
 .delete-button {
-  background: rgb(228, 56, 56);
+  background: rgb(237, 83, 83);
   color: white;
   border-radius: 8px;
   font-weight: 600;
@@ -41,31 +53,28 @@
   cursor: pointer;
 }
 
+
+
 .asset-card:hover {
   transform: translate(-4px);
   box-shadow: 0 10px 25px rgb(57, 55, 55);
 }
 
-.assets-page{
-  width: 50%;
-  margin: 0 auto;
-  padding: 2rem;
-  box-shadow: 0 10px 25px rgb(167, 166, 166);
+.add-edit-asset-page{
+  box-shadow: 0 8px 18px rgb(187, 187, 187);
+  padding: 50px 30px;
+  border-radius: 3px;
+  margin-top: 30px;
 }
 
 .asset-card{
   background: white;
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 8px 18px rgb(213, 212, 212);
+  box-shadow: 0 8px 18px rgb(107, 106, 106);
 }
 
-.asset-form-page{
-  width: 50%;
-  margin: 0 auto;
-  box-shadow: 0 8px 18px rgb(213, 212, 212);
-  padding: 30px;
-}
+
 
 .asset-form{
   display: flex;
@@ -168,6 +177,7 @@
 .dashboard-page {
   width: min(100%, 1200px);
   margin: 0 auto;
+  margin-top: 20px;
   padding: 2rem;
   height: 80vh;
   box-shadow: 0 10px 25px rgb(167, 166, 166);
@@ -194,7 +204,7 @@
     border-radius:8px;
 }
 
-.active{
+.nav-link.active{
   background: rgb(95, 95, 230) ;
   color: white;
 }

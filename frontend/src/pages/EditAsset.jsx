@@ -51,8 +51,10 @@ if (!asset) {
 }
 
 return (
-    <>
-    <AssetForm asset={asset} onSubmit={handleUpdate} />
-    </>
-)
+  <>
+    <main className="page-container add-edit-asset-page">
+      <AssetForm asset={asset} onSubmit={handleUpdate} />
+    </main>
+  </>
+);
 }

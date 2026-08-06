@@ -25,11 +25,12 @@ export default function AddAsset() {
 
   return (
     <>
-      
-      <AssetForm onSubmit={handleCreate}/>
-      {error && <p>{error}</p>}
-      {saving && <p>Saving asset...</p>}
-
+      <main className="page-container add-edit-asset-page">
+        <h1>Add Asset</h1>
+        <AssetForm onSubmit={handleCreate} />
+        {error && <p>{error}</p>}
+        {saving && <p>Saving asset...</p>}
+      </main>
     </>
   );
 }

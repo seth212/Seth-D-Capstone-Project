@@ -42,8 +42,8 @@ export default function Assets() {
 
   return (
     <>
-      <main className="assets-page">
-        <h1>Assets</h1>
+      <main className="page-container">
+        <h1>Assets: {assets.length}</h1>
         {loading && <p>Loading...</p>}
         {error && <p className="error-message">{error}</p>}
         
