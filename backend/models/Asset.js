@@ -23,6 +23,11 @@ const assetSchema = new mongoose.Schema(
             type: String,
             required: true,
             trim: true,
+        },
+        model: {
+            type: String,
+            required: true,
+            trim: true,
         }, 
         status: {
             type: String,

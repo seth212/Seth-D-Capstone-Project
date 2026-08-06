@@ -3,6 +3,7 @@ import { useState } from "react";
 const emptyForm = {
   deviceName: "",
   manufacturer: "",
+  model:"",
   serialNumber: "",
   type: "",
   status: "Available",
@@ -50,6 +51,17 @@ export default function AssetForm({asset, onSubmit}) {
               type="text"
               name="manufacturer"
               value={formData.manufacturer}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            Model
+            <input
+              type="text"
+              name="model"
+              value={formData.model}
               onChange={handleChange}
               required
             />

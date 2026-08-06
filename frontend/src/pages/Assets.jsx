@@ -1,11 +1,24 @@
 import { useEffect, useState } from "react";
 import { deleteAsset, getAssets } from "../services/api";
 import AssetCard from "../components/AssetCard";
+import SearchBar from "../components/SearchBar";
 
 export default function Assets() {
   const [assets, setAssets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
+
+  // filtering asset list for search feature
+  const filteredAssets = assets.filter((asset) => {
+    const search = searchTerm.toLowerCase();
+
+    return (
+      asset.deviceName.toLowerCase().includes(search) ||
+      asset.manufacturer.toLowerCase().includes(search) ||
+      asset.serialNumber.toLowerCase().includes(search)
+    );
+  });
 
   //   function to load assets and update asset state with the results
   async function loadAssets() {
@@ -46,10 +59,11 @@ export default function Assets() {
         <h1>Assets: {assets.length}</h1>
         {loading && <p>Loading...</p>}
         {error && <p className="error-message">{error}</p>}
-        
-          {assets.map((asset) => (
-            <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
-          ))}
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
+
+        {filteredAssets.map((asset) => (
+          <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
+        ))}
       </main>
     </>
   );

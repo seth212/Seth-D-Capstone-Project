@@ -6,12 +6,13 @@ export default function Assetcard({asset, onDelete}) {
   return (
     <>
       <div className="asset-card">
-        <h2>{asset.deviceName}</h2>
+        <h2>Device Name: {asset.deviceName}</h2>
         <h2>
           Status:
           <span className={getstatusColor(asset.status)}>{asset.status}</span>
         </h2>
         <h2>Manufacturer: {asset.manufacturer}</h2>
+        <h2>Model: {asset.model}</h2>
         <h2>Serial Number: {asset.serialNumber}</h2>
         <h2>Assigned To: {asset.assignedTo || "Not assigned"}</h2>
         <h2>
