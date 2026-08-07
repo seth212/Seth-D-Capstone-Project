@@ -8,16 +8,22 @@ export default function Assets() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All')
 
   // filtering asset list for search feature
   const filteredAssets = assets.filter((asset) => {
     const search = searchTerm.toLowerCase();
 
-    return (
+    const matchesSearch = 
       asset.deviceName.toLowerCase().includes(search) ||
       asset.manufacturer.toLowerCase().includes(search) ||
-      asset.serialNumber.toLowerCase().includes(search)
-    );
+      asset.serialNumber.toLowerCase().includes(search);
+    
+    const matchesStatus = 
+    statusFilter === 'All' ||
+    asset.status === statusFilter;
+
+    return matchesSearch && matchesStatus
   });
 
   //   function to load assets and update asset state with the results
@@ -59,7 +65,17 @@ export default function Assets() {
         <h1>Assets: {assets.length}</h1>
         {loading && <p>Loading...</p>}
         {error && <p className="error-message">{error}</p>}
-        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+        >
+          <option value="All">All</option>
+          <option value="Available">Available</option>
+          <option value="Assigned">Assigned</option>
+          <option value="Repair">Repair</option>
+          <option value="Retired">Retired</option>
+        </select>
 
         {filteredAssets.map((asset) => (
           <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />
