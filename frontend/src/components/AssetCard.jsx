@@ -12,6 +12,7 @@ export default function Assetcard({asset, onDelete}) {
         <h3>Manufacturer:</h3> {asset.manufacturer}
         <h3>Model: </h3>
         {asset.model}
+        <h3>Type:</h3> {asset.type}
         <h3>Serial Number: </h3>
         {asset.serialNumber}
         <h3>Assigned To: </h3> {asset.assignedTo || "Not assigned"}
