@@ -23,6 +23,7 @@ body {
   padding: 10px 16px;
   border: none;
   cursor: pointer;
+  margin-top: 10px;
 }
 
 .delete-button {
@@ -33,6 +34,7 @@ body {
   padding: 10px 16px;
   border: none;
   cursor: pointer;
+  margin-top: 10px;
 }
 
 .edit-button:hover {
@@ -71,6 +73,7 @@ body {
   background: white;
   border-radius: 16px;
   padding: 24px;
+  max-width: 400px;
   box-shadow: 0 8px 18px rgb(107, 106, 106);
 }
 
@@ -109,8 +112,7 @@ body {
 .status-retired {
   padding: 10px 16px;
   border-radius: 20px;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 17px;
 }
 
 .dashboard-grid {
@@ -183,6 +185,11 @@ body {
   box-shadow: 0 10px 25px rgb(167, 166, 166);
 }
 
+.dashboard-header p{
+    color:rgb(77, 76, 76);
+    font-size: 20px;
+}
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -219,5 +226,23 @@ body {
     text-decoration:none; 
     font-size:2rem;
     font-weight:bold;
+}
+
+.search-controls{
+    display:flex;
+    gap:5px;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.stat-filter{
+  margin-top:.5px;
+  height: 20px;
+}
+
+.asset-form input,
+.asset-form select,
+.asset-form textarea{
+    width:380px;
 }
 

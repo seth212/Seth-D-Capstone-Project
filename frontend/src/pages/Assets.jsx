@@ -10,7 +10,7 @@ export default function Assets() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All')
 
-  // filtering asset list for search feature
+  // filtering asset list for search feature and status filter
   const filteredAssets = assets.filter((asset) => {
     const search = searchTerm.toLowerCase();
 
@@ -62,20 +62,22 @@ export default function Assets() {
   return (
     <>
       <main className="page-container">
-        <h1>Assets: {assets.length}</h1>
+        <h1>Assets</h1>
         {loading && <p>Loading...</p>}
         {error && <p className="error-message">{error}</p>}
-        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-        <select
-          value={statusFilter}
-          onChange={(event) => setStatusFilter(event.target.value)}
-        >
-          <option value="All">All</option>
-          <option value="Available">Available</option>
-          <option value="Assigned">Assigned</option>
-          <option value="Repair">Repair</option>
-          <option value="Retired">Retired</option>
-        </select>
+        <div className="search-controls">
+          <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+          <select className="stat-filter"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+          >
+            <option value="All">All</option>
+            <option value="Available">Available</option>
+            <option value="Assigned">Assigned</option>
+            <option value="Repair">Repair</option>
+            <option value="Retired">Retired</option>
+          </select>
+        </div>
 
         {filteredAssets.map((asset) => (
           <AssetCard key={asset._id} asset={asset} onDelete={handleDelete} />

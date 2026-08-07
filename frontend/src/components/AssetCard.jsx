@@ -6,22 +6,19 @@ export default function Assetcard({asset, onDelete}) {
   return (
     <>
       <div className="asset-card">
-        <h2>Device Name: {asset.deviceName}</h2>
-        <h2>
-          Status:
-          <span className={getstatusColor(asset.status)}>{asset.status}</span>
-        </h2>
-        <h2>Manufacturer: {asset.manufacturer}</h2>
-        <h2>Model: {asset.model}</h2>
-        <h2>Serial Number: {asset.serialNumber}</h2>
-        <h2>Assigned To: {asset.assignedTo || "Not assigned"}</h2>
-        <h2>
-          Purchase Date: {formatDate(asset.purchaseDate) || "Not provided"}
-        </h2>
-        <h2>
-          Warranty Expiration:{" "}
-          {formatDate(asset.warrantyExpiration) || "Not provided"}
-        </h2>
+        <h3>Device Name:</h3> {asset.deviceName}
+        <h3>Status: </h3>
+        <span className={getstatusColor(asset.status)}>{asset.status}</span>
+        <h3>Manufacturer:</h3> {asset.manufacturer}
+        <h3>Model: </h3>
+        {asset.model}
+        <h3>Serial Number: </h3>
+        {asset.serialNumber}
+        <h3>Assigned To: </h3> {asset.assignedTo || "Not assigned"}
+        <h3>Purchase Date: </h3>
+        {formatDate(asset.purchaseDate) || "Not provided"}
+        <h3>Warranty Expiration: </h3>
+        {formatDate(asset.warrantyExpiration) || "Not provided"}
         <div className="asset-actions">
           <Link to={`/assets/edit/${asset._id}`}>
             <button className="edit-button">Edit</button>

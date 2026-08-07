@@ -26,6 +26,7 @@ export default function Dashboard() {
        loadAssets();
      }, []);
 
+     // getting total number of assets to use for dashboard cards
      const totalAssets = assets.length;
 
      const availableAssets = assets.filter(

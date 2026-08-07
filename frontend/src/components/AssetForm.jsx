@@ -34,119 +34,96 @@ export default function AssetForm({asset, onSubmit}) {
     <>
       <div className="asset-form-page">
         <form className="asset-form" onSubmit={handleSubmit}>
-          <label>
-            Device Name
-            <input
-              type="text"
-              name="deviceName"
-              value={formData.deviceName}
-              onChange={handleChange}
-              required
-            />
-          </label>
+          <label>Device Name</label>
+          <input
+            type="text"
+            name="deviceName"
+            value={formData.deviceName}
+            onChange={handleChange}
+            required
+          />
 
-          <label>
-            Manufacturer
-            <input
-              type="text"
-              name="manufacturer"
-              value={formData.manufacturer}
-              onChange={handleChange}
-              required
-            />
-          </label>
+          <label>Manufacturer</label>
+          <input
+            type="text"
+            name="manufacturer"
+            value={formData.manufacturer}
+            onChange={handleChange}
+            required
+          />
 
-          <label>
-            Model
-            <input
-              type="text"
-              name="model"
-              value={formData.model}
-              onChange={handleChange}
-              required
-            />
-          </label>
+          <label>Model</label>
+          <input
+            type="text"
+            name="model"
+            value={formData.model}
+            onChange={handleChange}
+            required
+          />
 
-          <label>
-            Serial Number
-            <input
-              type="text"
-              name="serialNumber"
-              value={formData.serialNumber}
-              onChange={handleChange}
-              required
-            />
-          </label>
+          <label>Serial Number </label>
+          <input
+            type="text"
+            name="serialNumber"
+            value={formData.serialNumber}
+            onChange={handleChange}
+            required
+          />
 
-          <label>
-            Type
-            <select
-              name="type"
-              value={formData.type}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select a type</option>
-              <option value="Laptop">Laptop</option>
-              <option value="Desktop">Desktop</option>
-              <option value="Phone">Phone</option>
-              <option value="Tablet">Tablet</option>
-              <option value="Monitor">Monitor</option>
-              <option value="Other">Other</option>
-            </select>
-          </label>
-          <label>
-            Status
-            <select
-              name="status"
-              value={formData.status}
-              onChange={handleChange}
-            >
-              <option value="Available">Available</option>
-              <option value="Assigned">Assigned</option>
-              <option value="Repair">Repair</option>
-              <option value="Retired">Retired</option>
-            </select>
-          </label>
+          <label>Type </label>
+          <select
+            name="type"
+            value={formData.type}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select a type</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Desktop">Desktop</option>
+            <option value="Phone">Phone</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Other">Other</option>
+          </select>
 
-          <label>
-            Assigned To
-            <input
-              type="text"
-              name="assignedTo"
-              value={formData.assignedTo}
-              onChange={handleChange}
-            />
-          </label>
+          <label>Status </label>
+          <select name="status" value={formData.status} onChange={handleChange}>
+            <option value="Available">Available</option>
+            <option value="Assigned">Assigned</option>
+            <option value="Repair">Repair</option>
+            <option value="Retired">Retired</option>
+          </select>
 
-          <label>
-            Purchase Date
-            <input
-              type="date"
-              name="purchaseDate"
-              value={formData.purchaseDate}
-              onChange={handleChange}
-            />
-          </label>
+          <label>Assigned To </label>
+          <input
+            type="text"
+            name="assignedTo"
+            value={formData.assignedTo}
+            onChange={handleChange}
+          />
 
-          <label>
-            Warranty Expiration
-            <input
-              type="date"
-              name="warrantyExpiration"
-              value={formData.warrantyExpiration}
-              onChange={handleChange}
-            />
-          </label>
+          <label>Purchase Date </label>
+          <input
+            type="date"
+            name="purchaseDate"
+            value={formData.purchaseDate}
+            onChange={handleChange}
+          />
 
-          <label>
-            Notes
-            <textarea
-              name="notes"
-              value={formData.notes}
-              onChange={handleChange}
-            />
-          </label>
+          <label>Warranty Expiration </label>
+          <input
+            type="date"
+            name="warrantyExpiration"
+            value={formData.warrantyExpiration}
+            onChange={handleChange}
+          />
+
+          <label>Notes </label>
+          <textarea
+            name="notes"
+            value={formData.notes}
+            onChange={handleChange}
+          />
 
           <button className="save-asset-button" type="submit">
             Save Asset
